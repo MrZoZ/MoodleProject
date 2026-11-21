@@ -45,4 +45,6 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 
 	json.NewEncoder(w).Encode(course)
 
+	defer Savecourse(`D:\Work\Courses\GoLang\practical\labs\25buildapi\files\courses.json`)
+
 }
