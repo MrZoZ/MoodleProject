@@ -1,10 +1,13 @@
 package controller
 
 import (
+	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/MrZoz/mymodules/database"
 	"github.com/gorilla/mux"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 func DeleteOneCourse(w http.ResponseWriter, r *http.Request) {
@@ -13,12 +16,30 @@ func DeleteOneCourse(w http.ResponseWriter, r *http.Request) {
 
 	params := mux.Vars(r)
 
-	for index, course := range database.Courses {
-		if course.CourseId == params["id"] {
-			database.Courses = append(database.Courses[:index], database.Courses[index+1:]...)
-			break
+	id, err := bson.ObjectIDFromHex(params["id"])
 
-		}
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError) // 400
+		json.NewEncoder(w).Encode("Invalid course id")
+		return
+
 	}
+
+	result, err := database.Collection.DeleteOne(context.TODO(), bson.M{"_id": id})
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError) // 400
+		json.NewEncoder(w).Encode("Database Error")
+		return
+
+	}
+
+	if result.DeletedCount == 0 {
+		w.WriteHeader(http.StatusNotFound) // 404
+		json.NewEncoder(w).Encode("no course")
+		return
+	}
+
+	json.NewEncoder(w).Encode("Course deleted")
 
 }

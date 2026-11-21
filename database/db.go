@@ -1,6 +1,22 @@
 package database
 
-import "github.com/MrZoz/mymodules/model"
+import (
+	"log"
 
-// Fake database
-var Courses []model.Course
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
+)
+
+var Collection *mongo.Collection
+
+const connectionString = "mongodb://localhost:27017"
+
+func Connect() {
+
+	client, err := mongo.Connect(options.Client().ApplyURI(connectionString)) // connect on this port
+
+	if err != nil {
+		log.Fatal(err)
+	}
+	Collection = client.Database("coursedb").Collection("Courses")
+}

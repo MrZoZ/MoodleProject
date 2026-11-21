@@ -1,24 +1,23 @@
 package controller
 
 import (
+	"context"
 	"encoding/json"
-	"fmt"
-	"math/rand"
 	"net/http"
-	"strconv"
-	"time"
 
 	"github.com/MrZoz/mymodules/database"
 	"github.com/MrZoz/mymodules/model"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
-	fmt.Println("create 1 course")
+
 	w.Header().Set("Content-Type", "application/json")
 
 	// what if : Body is empty
 	if r.Body == nil {
-		json.NewEncoder(w).Encode("Send Data polfa pore")
+		json.NewEncoder(w).Encode("Send Data Please")
+		return
 	}
 
 	// What if : Body is {}
@@ -31,20 +30,30 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 	}
 
 	//todo Check if data is not a duplciate:
+	count, err := database.Collection.CountDocuments(context.TODO(), bson.M{"coursename": course.CourseName})
 
-	for _, c := range database.Courses {
-		if c.CourseName == course.CourseName {
-			w.WriteHeader(http.StatusConflict) //409
-			json.NewEncoder(w).Encode("Course Already here")
-		}
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode("Datbase Error")
+		return
 	}
 
-	rand.Seed(time.Now().UnixNano())
-	course.CourseId = strconv.Itoa(rand.Intn(100))
-	database.Courses = append(database.Courses, course)
+	if count > 0 {
+		w.WriteHeader(http.StatusConflict)
+		json.NewEncoder(w).Encode("Course Already here")
+		return
 
+	}
+
+	result, err := database.Collection.InsertOne(context.TODO(), course)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode("Could not save course")
+		return
+	}
+
+	course.CourseId = result.InsertedID.(bson.ObjectID)
 	json.NewEncoder(w).Encode(course)
-
-	defer Savecourse(`D:\Work\Courses\GoLang\practical\labs\25buildapi\files\courses.json`)
 
 }
