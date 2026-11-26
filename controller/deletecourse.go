@@ -19,7 +19,7 @@ func DeleteOneCourse(w http.ResponseWriter, r *http.Request) {
 	id, err := bson.ObjectIDFromHex(params["id"])
 
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError) // 400
+		w.WriteHeader(http.StatusBadRequest) // 400
 		json.NewEncoder(w).Encode("Invalid course id")
 		return
 
@@ -28,7 +28,7 @@ func DeleteOneCourse(w http.ResponseWriter, r *http.Request) {
 	result, err := database.Collection.DeleteOne(context.TODO(), bson.M{"_id": id})
 
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError) // 400
+		w.WriteHeader(http.StatusInternalServerError) // 500
 		json.NewEncoder(w).Encode("Database Error")
 		return
 

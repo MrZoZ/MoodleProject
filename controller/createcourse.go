@@ -16,15 +16,22 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 
 	// what if : Body is empty
 	if r.Body == nil {
+		w.WriteHeader(http.StatusBadRequest) // 400
 		json.NewEncoder(w).Encode("Send Data Please")
 		return
 	}
 
-	// What if : Body is {}
+	// What if : Body is malformed JSON
 	var course model.Course
-	_ = json.NewDecoder(r.Body).Decode(&course)
+	if err := json.NewDecoder(r.Body).Decode(&course); err != nil {
+		w.WriteHeader(http.StatusBadRequest) // 400
+		json.NewEncoder(w).Encode("Invalid body")
+		return
+	}
 
+	// What if : Body is {}
 	if course.IsEmpty() {
+		w.WriteHeader(http.StatusBadRequest) // 400
 		json.NewEncoder(w).Encode("Send Data polfa pore")
 		return
 	}
@@ -53,7 +60,15 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	course.CourseId = result.InsertedID.(bson.ObjectID)
+	id, ok := result.InsertedID.(bson.ObjectID)
+	if !ok {
+		w.WriteHeader(http.StatusInternalServerError) // 500
+		json.NewEncoder(w).Encode("Could not read new course id")
+		return
+	}
+
+	course.CourseId = id
+	w.WriteHeader(http.StatusCreated) // 201
 	json.NewEncoder(w).Encode(course)
 
 }
