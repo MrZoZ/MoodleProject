@@ -15,7 +15,7 @@ var Collection *mongo.Collection
 // Value to save the Connection
 const connectionString = "mongodb://localhost:27017"
 
-// Function made to connect to the mongodb (Modern One)
+// Function made to connect to the mongodb (Modern One form online)
 func Connect() {
 
 	// Make Context as Deadline
@@ -29,7 +29,7 @@ func Connect() {
 		log.Fatal(err)
 	}
 
-	// Check if db is reacheable + Read Primary mongdb set
+	// Check if db is reacheable + Read Primary mongdb setz
 	if err := client.Ping(dbctx, readpref.Primary()); err != nil {
 		log.Fatalf("cannot reach MongoDB at %s: %v", connectionString, err)
 	}
