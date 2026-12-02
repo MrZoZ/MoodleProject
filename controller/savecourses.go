@@ -5,13 +5,18 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
+	"path/filepath"
 
 	"github.com/MrZoz/mymodules/database"
 	"github.com/MrZoz/mymodules/model"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+// Path File Dynamic
+const CoursesavePath = "files/courses.json"
+
 func Savecourse(path string) error {
+	//Check for all
 	cursor, err := database.Collection.Find(context.TODO(), bson.M{})
 	if err != nil {
 		return err
@@ -28,13 +33,17 @@ func Savecourse(path string) error {
 		return err
 	}
 
-	return os.WriteFile(path, data, 0644)
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(CoursesavePath, data, 0644)
+
 }
 
 func SaveCoursesHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
-	err := Savecourse(`D:\Work\Courses\GoLang\practical\labs\25buildapi\files\courses.json`)
+	err := Savecourse(CoursesavePath)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		json.NewEncoder(w).Encode("could not save file")
