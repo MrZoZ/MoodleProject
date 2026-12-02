@@ -12,7 +12,7 @@ The [Dockerfile](Dockerfile) in this folder builds a MongoDB image (based on the
 Run from the project root:
 
 ```powershell
-docker build -t my-mongo ./mongo
+docker build -t my-mongo ./docker/mongo
 ```
 
 ## 2. Run the container
