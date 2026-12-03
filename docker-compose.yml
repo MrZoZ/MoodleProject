@@ -1,0 +1,45 @@
+name: moodle
+
+services:
+  mongo:
+    build: ./docker/mongo
+    container_name: GoMongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    build: ./docker/keycloak
+    container_name: keycloak
+    ports:
+      - "8080:8080"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+
+  app:
+    # build context is the project root, the Dockerfile lives in docker/app
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    container_name: course-api
+    ports:
+      - "4000:4000"
+    environment:
+      # "mongo" is the service name; compose puts all services on one network
+      MONGO_URI: mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+  keycloak-data:

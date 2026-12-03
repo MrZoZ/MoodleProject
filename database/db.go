@@ -3,6 +3,7 @@ package database
 import (
 	"context"
 	"log"
+	"os"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -12,11 +13,17 @@ import (
 
 var Collection *mongo.Collection
 
-// Value to save the Connection
-const connectionString = "mongodb://localhost:27017"
+// Default connection (running with `go run .` on your machine)
+const defaultConnectionString = "mongodb://localhost:27017"
 
 // Function made to connect to the mongodb (Modern One form online)
 func Connect() {
+
+	// In Docker, MONGO_URI points to the mongo container
+	connectionString := os.Getenv("MONGO_URI")
+	if connectionString == "" {
+		connectionString = defaultConnectionString
+	}
 
 	// Make Context + Deadline
 	databasectx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
