@@ -32,7 +32,7 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 	// What if : Body is {}
 	if course.IsEmpty() {
 		w.WriteHeader(http.StatusBadRequest) // 400
-		json.NewEncoder(w).Encode("Send Data polfa pore")
+		json.NewEncoder(w).Encode("Send Data Por favor")
 		return
 	}
 

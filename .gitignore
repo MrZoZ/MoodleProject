@@ -44,3 +44,5 @@ config.local.*
 *.swp
 .DS_Store
 Thumbs.db
+
+/middleware

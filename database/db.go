@@ -18,8 +18,8 @@ const connectionString = "mongodb://localhost:27017"
 // Function made to connect to the mongodb (Modern One form online)
 func Connect() {
 
-	// Make Context as Deadline
-	dbctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	// Make Context + Deadline
+	databasectx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 
 	// Create a client + Coonect To db
@@ -30,7 +30,7 @@ func Connect() {
 	}
 
 	// Check if db is reacheable + Read Primary mongdb setz
-	if err := client.Ping(dbctx, readpref.Primary()); err != nil {
+	if err := client.Ping(databasectx, readpref.Primary()); err != nil {
 		log.Fatalf("cannot reach MongoDB at %s: %v", connectionString, err)
 	}
 

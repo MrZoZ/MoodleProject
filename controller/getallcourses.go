@@ -12,7 +12,7 @@ import (
 
 func GetAllCourses(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-
+	// coursedb -> courses
 	cursor, err := database.Collection.Find(context.TODO(), bson.M{})
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -21,6 +21,8 @@ func GetAllCourses(w http.ResponseWriter, r *http.Request) {
 	}
 
 	courses := make([]model.Course, 0)
+	//coruses := []model.course
+	// can only rotate 1 time
 	if err := cursor.All(context.TODO(), &courses); err != nil {
 
 		w.WriteHeader(http.StatusInternalServerError)
@@ -30,4 +32,3 @@ func GetAllCourses(w http.ResponseWriter, r *http.Request) {
 	}
 	json.NewEncoder(w).Encode(courses)
 }
- 

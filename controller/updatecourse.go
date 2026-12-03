@@ -3,7 +3,6 @@ package controller
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 
 	"github.com/MrZoz/mymodules/database"
@@ -13,14 +12,15 @@ import (
 )
 
 func UpdateOneCourse(w http.ResponseWriter, r *http.Request) {
-	fmt.Println("update 1 course")
 	w.Header().Set("Content-Type", "application/json")
 
 	// grab id from request
 	params := mux.Vars(r)
 
-	// loop until we reach the id, remove it, then add the updated one
+	//hablo :=params["hablo3"]
+	//idz :=params["id"]
 
+	// Parse the course ID from the route parameter
 	id, err := bson.ObjectIDFromHex(params["id"])
 
 	if err != nil {

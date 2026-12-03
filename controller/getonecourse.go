@@ -18,7 +18,6 @@ func GetOneCourse(w http.ResponseWriter, r *http.Request) {
 	// grab id from request
 	params := mux.Vars(r)
 
-	// loop all over courses
 	id, err := bson.ObjectIDFromHex(params["id"])
 
 	if err != nil {
