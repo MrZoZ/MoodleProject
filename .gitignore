@@ -45,4 +45,3 @@ config.local.*
 .DS_Store
 Thumbs.db
 
-/middleware
