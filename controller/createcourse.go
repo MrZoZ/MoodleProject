@@ -36,7 +36,6 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	//todo Check if data is not a duplciate:
 	count, err := database.Collection.CountDocuments(context.TODO(), bson.M{"coursename": course.CourseName})
 
 	if err != nil {
