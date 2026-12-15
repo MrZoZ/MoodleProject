@@ -22,8 +22,7 @@ func (c *Claims) IsAdmin() bool {
 	return c.HasRole(RoleAdmin)
 }
 
-// CanModify reports whether the user may update or delete the course:
-// admins can modify any course, other users only the ones they own.
+// Make sure that user may update or delete the course (admin can user cant)
 func (c *Claims) CanModify(course *Course) bool {
 	if c.IsAdmin() {
 		return true
