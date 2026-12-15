@@ -7,6 +7,7 @@ type Course struct {
 	CourseName  string        `json:"coursename"  bson:"coursename"`
 	CorusePrice int           `json:"price"       bson:"price"`
 	Author      *Author       `json:"author"      bson:"author"`
+	OwnerID     string        `json:"ownerId"     bson:"ownerId"` // Keycloak user id (token "sub") of the creator
 }
 
 // IsEmpty reports whether the course has no name.
