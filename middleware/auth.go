@@ -28,7 +28,6 @@ var kcIssuer = env("KEYCLOAK_ISSUER", "http://localhost:8080/realms/MoodleProjec
 // It implements OpenID Connect client logic & builds the checker
 var kcVerifier = oidc.NewVerifier(
 	kcIssuer,
-	//fetches and remembers its public keys
 	oidc.NewRemoteKeySet(context.Background(), env("KEYCLOAK_JWKS_URL", kcIssuer+"/protocol/openid-connect/certs")),
 	&oidc.Config{SkipClientIDCheck: true},
 )
@@ -65,7 +64,8 @@ func RequireRole(next http.HandlerFunc, roles ...string) http.HandlerFunc {
 			return
 		}
 
-		next(w, r)
+		// Hand the verified claims to the handler (user id + roles)
+		next(w, SetClaims(r, &kcClaims))
 	}
 }
 
