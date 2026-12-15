@@ -25,6 +25,11 @@ func DeleteOneCourse(w http.ResponseWriter, r *http.Request) {
 
 	}
 
+	// Check if user have access or Missing
+	if _, ok := getCourseIfAllowed(w, r, id); !ok {
+		return
+	}
+
 	result, err := database.Collection.DeleteOne(context.TODO(), bson.M{"_id": id})
 
 	if err != nil {

@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/MrZoz/mymodules/database"
+	"github.com/MrZoz/mymodules/middleware"
 	"github.com/MrZoz/mymodules/model"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -36,11 +37,20 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// The owner is always the logged in user, whatever the client sent
+	currentUser, ok := middleware.GetClaims(r)
+	if !ok {
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode("Missing user info")
+		return
+	}
+	course.OwnerID = currentUser.Subject
+
 	count, err := database.Collection.CountDocuments(context.TODO(), bson.M{"coursename": course.CourseName})
 
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
-		json.NewEncoder(w).Encode("Datbase Error")
+		json.NewEncoder(w).Encode("Database Error")
 		return
 	}
 
