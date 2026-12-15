@@ -21,7 +21,7 @@ func main() {
 	r.HandleFunc("/course", middleware.AllUsers(controller.CreateOneCourse)).Methods("POST")
 	r.HandleFunc("/course/{id}", middleware.AdminOnly(controller.UpdateOneCourse)).Methods("PUT")
 	r.HandleFunc("/course", middleware.AdminOnly(controller.DeleteAllCourses)).Methods("DELETE")
-	r.HandleFunc("/course/{id}", middleware.AdminOnly(controller.DeleteOneCourse)).Methods("DELETE")
+	r.HandleFunc("/course/{id}", middleware.AllUsers(controller.DeleteOneCourse)).Methods("DELETE")
 
 	log.Fatal(http.ListenAndServe(":4000", r))
 
