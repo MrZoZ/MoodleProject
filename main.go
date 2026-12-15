@@ -19,7 +19,7 @@ func main() {
 	r.HandleFunc("/course", middleware.AllUsers(controller.GetAllCourses)).Methods("GET")
 	r.HandleFunc("/course/{id}", middleware.AllUsers(controller.GetOneCourse)).Methods("GET")
 	r.HandleFunc("/course", middleware.AllUsers(controller.CreateOneCourse)).Methods("POST")
-	r.HandleFunc("/course/{id}", middleware.AdminOnly(controller.UpdateOneCourse)).Methods("PUT")
+	r.HandleFunc("/course/{id}", middleware.AllUsers(controller.UpdateOneCourse)).Methods("PUT")
 	r.HandleFunc("/course", middleware.AdminOnly(controller.DeleteAllCourses)).Methods("DELETE")
 	r.HandleFunc("/course/{id}", middleware.AllUsers(controller.DeleteOneCourse)).Methods("DELETE")
 
