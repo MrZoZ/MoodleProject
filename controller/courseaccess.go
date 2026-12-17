@@ -12,7 +12,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
-// Loads the course and checks if user can cahnge it.
+// Loads the course and checks if user can change it.
 func getCourseIfAllowed(w http.ResponseWriter, r *http.Request, id bson.ObjectID) (*model.Course, bool) {
 
 	// The route must use (AllUsers or AdminOnly)
@@ -25,7 +25,7 @@ func getCourseIfAllowed(w http.ResponseWriter, r *http.Request, id bson.ObjectID
 		return nil, false
 	}
 
-	var course model.Course
+	var course model.Course //object habola from habola class     type M map[string]any
 	err := database.Collection.FindOne(r.Context(), bson.M{"_id": id}).Decode(&course)
 
 	// Checks no course was found with this id
