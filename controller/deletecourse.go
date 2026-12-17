@@ -25,7 +25,7 @@ func DeleteOneCourse(w http.ResponseWriter, r *http.Request) {
 
 	}
 
-	// Check if user have access or Missing
+	// Check if user have access or Not
 	if _, ok := getCourseIfAllowed(w, r, id); !ok {
 		return
 	}

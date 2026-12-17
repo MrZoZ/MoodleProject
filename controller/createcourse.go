@@ -37,7 +37,7 @@ func CreateOneCourse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// The owner is always the logged in user, whatever the client sent
+	// Set the owner from the login token
 	currentUser, ok := middleware.GetClaims(r)
 	if !ok {
 		w.WriteHeader(http.StatusInternalServerError)
