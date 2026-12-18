@@ -12,9 +12,9 @@ import (
 
 func main() {
 
-	database.Connect() // added Mongodb Connect
+	database.Connect() //Added Mongodb Connect
 
-	r := mux.NewRouter()
+	r := mux.NewRouter() // Add new Router
 	r.HandleFunc("/", middleware.AllUsers(controller.ServeHome)).Methods("GET")
 	r.HandleFunc("/course", middleware.AllUsers(controller.GetAllCourses)).Methods("GET")
 	r.HandleFunc("/course/{id}", middleware.AllUsers(controller.GetOneCourse)).Methods("GET")
